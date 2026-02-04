@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Ücretsiz İş İlanları</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI,Arial,sans-serif;
+  background:#f4f6f9;
+  color:#222;
+}
+header{
+  background:linear-gradient(135deg,#0a66c2,#004182);
+  color:#fff;
+  padding:60px 20px;
+  text-align:center;
+}
+header h1{margin:0;font-size:38px}
+header p{opacity:.9;font-size:18px}
+.search-box{
+  max-width:700px;
+  margin:30px auto 0;
+  display:flex;
+  gap:10px;
+}
+.search-box input{
+  flex:1;
+  padding:15px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+}
+.search-box button{
+  padding:15px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  background:#ffcc00;
+  cursor:pointer;
+  font-weight:bold;
+}
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:20px;
+}
+.actions{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:20px 0;
+}
+.actions button{
+  background:#0a66c2;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:15px;
+  cursor:pointer;
+}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+  margin:30px 0;
+}
+.cat{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+  transition:.2s;
+}
+.cat:hover{transform:translateY(-3px)}
+#form{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin:20px 0;
+  box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+textarea{min-height:80px}
+.job{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin:15px 0;
+  box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+.badge{
+  display:inline-block;
+  background:#e8f0fe;
+  color:#0a66c2;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:13px;
+  margin-bottom:8px;
+}
+.hidden{display:none}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#777;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ücretsiz İş İlanları</h1>
+  <p>Kayıt olmadan iş ara • Kayıt olmadan ilan ver</p>
+  <div class="search-box">
+    <input id="search" placeholder="Meslek, kategori veya şehir ara..." onkeyup="renderJobs()">
+    <button>Ara</button>
+  </div>
+</header>
+
+<div class="container">
+
+<div class="actions">
+  <h2>Tüm İş Kategorileri</h2>
+  <button onclick="toggleForm()">➕ Ücretsiz İlan Ver</button>
+</div>
+
+<div class="categories">
+  <div class="cat" onclick="filterCat('İnşaat')">🏗 İnşaat</div>
+  <div class="cat" onclick="filterCat('Garson')">🍽 Garson</div>
+  <div class="cat" onclick="filterCat('Temizlik')">🧹 Temizlik</div>
+  <div class="cat" onclick="filterCat('Yazılım')">💻 Yazılım</div>
+  <div class="cat" onclick="filterCat('Şoför')">🚗 Şoför</div>
+  <div class="cat" onclick="filterCat('Güvenlik')">🛡 Güvenlik</div>
+  <div class="cat" onclick="filterCat('Sağlık')">🩺 Sağlık</div>
+  <div class="cat" onclick="filterCat('Eğitim')">📚 Eğitim</div>
+  <div class="cat" onclick="filterCat('Muhasebe')">📊 Muhasebe</div>
+  <div class="cat" onclick="filterCat('Satış')">🛒 Satış</div>
+  <div class="cat" onclick="filterCat('Pazarlama')">📢 Pazarlama</div>
+  <div class="cat" onclick="filterCat('Çağrı Merkezi')">🎧 Çağrı Merkezi</div>
+  <div class="cat" onclick="filterCat('Depo & Lojistik')">📦 Depo & Lojistik</div>
+  <div class="cat" onclick="filterCat('Üretim')">🏭 Üretim</div>
+  <div class="cat" onclick="filterCat('Teknik Servis')">🔧 Teknik Servis</div>
+  <div class="cat" onclick="filterCat('Ofis Elemanı')">🗂 Ofis Elemanı</div>
+  <div class="cat" onclick="filterCat('Ev Hizmetleri')">🏠 Ev Hizmetleri</div>
+  <div class="cat" onclick="filterCat('Freelance')">🌍 Freelance</div>
+</div>
+
+<div id="form" class="hidden">
+  <h3>İş İlanı Ekle</h3>
+  <input id="title" placeholder="İş Başlığı">
+  <textarea id="desc" placeholder="İş Açıklaması"></textarea>
+  <select id="cat">
+    <option>İnşaat</option><option>Garson</option><option>Temizlik</option>
+    <option>Yazılım</option><option>Şoför</option><option>Güvenlik</option>
+    <option>Sağlık</option><option>Eğitim</option><option>Muhasebe</option>
+    <option>Satış</option><option>Pazarlama</option><option>Çağrı Merkezi</option>
+    <option>Depo & Lojistik</option><option>Üretim</option>
+    <option>Teknik Servis</option><option>Ofis Elemanı</option>
+    <option>Ev Hizmetleri</option><option>Freelance</option>
+  </select>
+  <input id="city" placeholder="Şehir">
+  <input id="contact" placeholder="Telefon / WhatsApp">
+  <button onclick="addJob()">İlanı Yayınla</button>
+</div>
+
+<div id="jobs"></div>
+
+</div>
+
+<footer>
+© 2026 Ücretsiz İş İlanları
+</footer>
+
+<script>
+let jobs=[];
+let activeCat="";
+
+function toggleForm(){
+  document.getElementById("form").classList.toggle("hidden");
+}
+function addJob(){
+  jobs.unshift({
+    title:title.value,
+    desc:desc.value,
+    cat:cat.value,
+    city:city.value,
+    contact:contact.value
+  });
+  title.value=desc.value=city.value=contact.value="";
+  renderJobs();
+  alert("İlan yayınlandı ✅");
+}
+function filterCat(c){
+  activeCat=c;
+  renderJobs();
+}
+function renderJobs(){
+  let q=search.value.toLowerCase();
+  let html="";
+  jobs.filter(j=>{
+    return (!activeCat || j.cat===activeCat) &&
+    (j.title.toLowerCase().includes(q) ||
+     j.city.toLowerCase().includes(q) ||
+     j.cat.toLowerCase().includes(q));
+  }).forEach(j=>{
+    html+=`
+    <div class="job">
+      <span class="badge">${j.cat} • ${j.city}</span>
+      <h3>${j.title}</h3>
+      <p>${j.desc}</p>
+      <b>İletişim:</b> ${j.contact}
+    </div>`;
+  });
+  document.getElementById("jobs").innerHTML=html || "<p>Henüz ilan yok</p>";
+}
+</script>
+
+</body>
+</html>
